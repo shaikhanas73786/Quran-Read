@@ -60,7 +60,7 @@ jobs:
             echo "ERROR: ANDROID_KEYSTORE_BASE64 secret is missing!"
             exit 1
           fi
-          echo "$KEYSTORE_BASE64" | base64 -d > "$GITHUB_WORKSPACE/android/app/release.keystore"
+          printf '%s' "$KEYSTORE_BASE64" | tr -d '[:space:]' | base64 -d > "$GITHUB_WORKSPACE/android/app/release.keystore"
 
       - name: Build signed release APK
         working-directory: android
