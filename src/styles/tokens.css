@@ -1,0 +1,67 @@
+:root {
+  /* Core Emerald Dark Theme Palette */
+  --bg-deep: #062a1e;
+  --bg-deep-elevated: #083324;
+  --bg-dot: rgba(46, 204, 138, 0.085);
+
+  --card-bg: #0c3a2a;
+  --card-bg-hover: #104633;
+  --card-bg-pressed: #0a3123;
+  --card-border: rgba(74, 222, 160, 0.14);
+  --card-border-strong: rgba(74, 222, 160, 0.28);
+
+  --hero-start: #22b573;
+  --hero-mid: #16985e;
+  --hero-end: #0f7a4d;
+
+  --accent: #2ecc8a;
+  --accent-bright: #43df9d;
+  --accent-soft: rgba(46, 204, 138, 0.16);
+  --accent-border: rgba(46, 204, 138, 0.42);
+  --accent-text-dark: #042016;
+
+  --warning: #e5484d;
+  --warning-bg: rgba(229, 72, 77, 0.16);
+  --warning-border: rgba(229, 72, 77, 0.42);
+  --warning-text: #ff9a9d;
+
+  --success: #2ecc8a;
+  --success-bg: rgba(46, 204, 138, 0.18);
+  --success-border: rgba(46, 204, 138, 0.45);
+  --success-text: #7cf2bc;
+
+  --text-primary: #f1fbf6;
+  --text-secondary: #9ac9b4;
+  --text-muted: #6ea48d;
+  --text-brand: #8ef2c5;
+
+  --track-bg: rgba(4, 24, 17, 0.65);
+  --sheet-bg: #093224;
+  --backdrop: rgba(2, 14, 10, 0.72);
+  --input-bg: #052218;
+  --input-border: rgba(74, 222, 160, 0.25);
+
+  /* Typography */
+  --font-ui: 'Poppins', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-arabic: 'Amiri', 'Noto Naskh Arabic', serif;
+
+  /* Radii & Spacing */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-xl: 22px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.22);
+  --shadow-hero: 0 14px 32px rgba(0, 0, 0, 0.34);
+  --shadow-sheet: 0 -10px 36px rgba(0, 0, 0, 0.45);
+
+  /* Safe areas */
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+
+  --max-width: 540px;
+}

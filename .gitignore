@@ -1,0 +1,17 @@
+node_modules
+dist
+tsconfig.tsbuildinfo
+.env
+.env.local
+.env.*.local
+*.jks
+*.keystore
+*.p12
+android/.gradle
+android/local.properties
+android/app/build
+android/build
+.firebase
+firebase-debug.log
+.DS_Store
+Thumbs.db

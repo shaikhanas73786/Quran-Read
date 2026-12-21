@@ -1,0 +1,56 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // No login required: everyone can read everything
+    match /{document=**} {
+      allow read: if true;
+    }
+
+    // Read-only collections for clients
+    match /people/{personId} {
+      allow write: if false;
+    }
+
+    match /config/app {
+      allow write: if false;
+    }
+
+    // config/cycle may ONLY be created once when missing (startDate = YYYY-MM-DD)
+    match /config/cycle {
+      allow create: if request.resource.data.keys().hasOnly(['startDate'])
+                    && request.resource.data.startDate is string
+                    && request.resource.data.startDate.matches('^\\d{4}-\\d{2}-\\d{2}$');
+      allow update, delete: if false;
+    }
+
+    // paras/{1..30}: clients may only write rukuCount (whole number 1-60)
+    match /paras/{paaraId} {
+      allow create, update: if paaraId.matches('^([1-9]|[12][0-9]|30)$')
+                            && request.resource.data.keys().hasOnly(['rukuCount'])
+                            && request.resource.data.rukuCount is int
+                            && request.resource.data.rukuCount >= 1
+                            && request.resource.data.rukuCount <= 60;
+      allow delete: if false;
+    }
+
+    // progress/{cycle}_{paara}: validate paara 1-30, fraction 0..1, doneRuku null or int 0-60, no deletes
+    match /progress/{progressId} {
+      allow create, update: if request.resource.data.keys().hasOnly(['cycle', 'paara', 'fraction', 'doneRuku', 'updatedAt'])
+                            && request.resource.data.cycle is int
+                            && request.resource.data.cycle >= 1
+                            && request.resource.data.paara is int
+                            && request.resource.data.paara >= 1
+                            && request.resource.data.paara <= 30
+                            && request.resource.data.fraction is number
+                            && request.resource.data.fraction >= 0
+                            && request.resource.data.fraction <= 1
+                            && (request.resource.data.doneRuku == null
+                                || (request.resource.data.doneRuku is int
+                                    && request.resource.data.doneRuku >= 0
+                                    && request.resource.data.doneRuku <= 60))
+                            && request.resource.data.updatedAt == request.time
+                            && progressId == string(request.resource.data.cycle) + '_' + string(request.resource.data.paara);
+      allow delete: if false;
+    }
+  }
+}
